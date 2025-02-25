@@ -6,30 +6,52 @@ export const QuizTrackerContext = createContext();
 const QuizProvider = ({ children }) => {
   const [quizResults, setQuizResults] = useState([]);
   const [currentQuizState, setCurrentQuizState] = useState({ correctAnswers: 0, totalQuestions: 0 });
+  const [quizzes, setQuizzes] = useState([]); 
 
   useEffect(() => {
-    const loadResults = async () => {
+    const loadData = async () => {
       try {
         const storedResults = await AsyncStorage.getItem('results');
-        if (storedResults) setQuizResults(JSON.parse(storedResults));
+        const storedQuizzes = await AsyncStorage.getItem('quizzes');
+        if (storedResults) {
+          setQuizResults(JSON.parse(storedResults));
+        }
+        if (storedQuizzes) {
+          setQuizzes(JSON.parse(storedQuizzes));
+        } else {
+          setQuizzes([]); 
+        }
       } catch (error) {
-        console.error('Error loading quiz results from AsyncStorage:', error);
+        console.error('Error loading data from AsyncStorage:', error);
       }
     };
-
-    loadResults();
+    loadData();
   }, []);
 
-  const saveQuizResult = async (quizId, correctAnswers, totalQuestions) => {
+  const saveQuizzes = async (newQuizzes) => {
+    try {
+      await AsyncStorage.setItem('quizzes', JSON.stringify(newQuizzes));
+      setQuizzes(newQuizzes);
+    } catch (error) {
+      console.error('Error saving quizzes:', error);
+    }
+  };
+
+  const addQuiz = (newQuiz) => {
+    const updatedQuizzes = [...quizzes, newQuiz]; 
+    saveQuizzes(updatedQuizzes);
+  };
+
+  const saveQuizResult = async (title, quizId, correctAnswers, totalQuestions) => {
     try {
       const result = {
+        title,
         quizId,
         correctAnswers,
         totalQuestions,
         percentage: Math.round((correctAnswers / totalQuestions) * 100),
         date: new Date().toISOString(),
       };
-
       const updatedResults = [...quizResults, result];
       setQuizResults(updatedResults);
       await AsyncStorage.setItem('results', JSON.stringify(updatedResults));
@@ -81,6 +103,8 @@ const QuizProvider = ({ children }) => {
         updateCurrentQuizState,
         resetCurrentQuizState,
         getQuizStatistics,
+        quizzes, 
+        addQuiz,
       }}
     >
       {children}

@@ -7,6 +7,7 @@ import { StyleSheet } from 'react-native';
 import { TaskProvider } from "./src/context/TaskProvider";
 import QuizProvider from './src/context/QuizProvider';
 import { FontProvider } from "./src/context/FontProvider";
+import { CategoryProvider } from "./src/context/CategoryProvider";
 import LoadingScreen from './src/screens/LoadingScreen';
 import HelloScreen from './src/screens/HelloScreen';
 import HelloNextScreen from './src/screens/HelloNextScreen';
@@ -19,6 +20,7 @@ import TaskScreen from './src/screens/TaskScreen';
 import HistoryScreen from './src/screens/HistoryScreen';
 import AboutScreen from './src/screens/AboutScreen';
 import ProfileScreen from './src/screens/ProfileScreen';
+import CreateCategoryScreen from './src/screens/CreateCategoryScreen';
 import { requestTrackingPermissionsAsync } from "expo-tracking-transparency";
 import { Ionicons } from '@expo/vector-icons';
 import Game from "./assets/icons/Game";
@@ -72,6 +74,7 @@ export default function App() {
   }, []);
 
   return (
+    <CategoryProvider>
     <TaskProvider>
       <FontProvider>
         <QuizProvider>
@@ -88,11 +91,13 @@ export default function App() {
               <Stack.Screen name="History" component={HistoryScreen} options={{ headerShown: false }} />
               <Stack.Screen name="About" component={AboutScreen} options={{ headerShown: false }} />
               <Stack.Screen name="Profile" component={ProfileScreen} options={{ headerShown: false }} />
+              <Stack.Screen name="CreateCategory" component={CreateCategoryScreen} options={{ headerShown: false }} />
             </Stack.Navigator>
           </NavigationContainer>
         </QuizProvider>
       </FontProvider>
     </TaskProvider>
+    </CategoryProvider>
   );
 }
 

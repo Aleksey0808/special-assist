@@ -4,11 +4,13 @@ import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import LinearGradient from 'react-native-linear-gradient';
 import BurgerMenu from '../components/BurgerMenu';
 import financeTopics from '../helpers/financeTopics'; 
+import { useCategories } from '../context/CategoryProvider';
 import { useFont } from '../context/FontProvider';
 import AntDesign from '@expo/vector-icons/AntDesign';
 
 const MainScreen = ({ navigation }) => {
     const { regular, bold } = useFont();
+    const { categories } = useCategories();
 
   const renderCategory = ({ item }) => (
     <TouchableOpacity 
@@ -34,15 +36,22 @@ const MainScreen = ({ navigation }) => {
             />
             <Text style={[styles.title, { fontFamily: bold }]}>Special Assist</Text> 
           </View>
-       
+          <TouchableOpacity
+            style={styles.addCategoryButton}
+            onPress={() => navigation.navigate('CreateCategory', { type: 'category' })} 
+          >
+            <Text style={[styles.addCategoryText, { fontFamily: bold }]}>Add Category</Text>
+            <AntDesign name="plus" size={24} color="#ffffff" />
+          </TouchableOpacity>
         <FlatList
-          data={financeTopics}
+          data={categories}
           keyExtractor={(item) => item.id.toString()}
           renderItem={renderCategory}
           numColumns={2} 
           contentContainerStyle={styles.listContainer}
           showsVerticalScrollIndicator={false}
         />
+        </View>
         <TouchableOpacity
             style={styles.quizButton}
             onPress={() => navigation.navigate('Quiz')}
@@ -50,7 +59,6 @@ const MainScreen = ({ navigation }) => {
           <Text style={[styles.quizButtonText, { fontFamily: bold }]}>Test your knowledge now</Text>  
           <AntDesign name="arrowright" size={24} color="black" />
         </TouchableOpacity>
-        </View>
       </SafeAreaView>
     </LinearGradient>
   );
@@ -60,6 +68,7 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     padding: 16,
+    alignItems: 'center',
   },
   headerContainer: {
     width: '100%',
@@ -95,8 +104,8 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
   },
   categoryCard: {
-    height: 140,
-    width: 160,
+    height: 120,
+    width: 140,
     backgroundColor: '#bc6b00',
     margin: 6,
     borderRadius: 20,
@@ -122,7 +131,7 @@ const styles = StyleSheet.create({
   quizButton: {
     flexDirection: 'row',
     justifyContent: 'center',
-    alignItems: 'center',
+    // alignItems: 'center',
     backgroundColor: '#bc6b00',
     borderRadius: 60,
     borderWidth: 1,
@@ -130,13 +139,30 @@ const styles = StyleSheet.create({
     marginHorizontal: 60,
     marginTop: 'auto',
     marginBottom: 40,
-    height: 40,
-    gap: 10,
+    padding: 12,
   },
   quizButtonText: {
-    fontSize: 18,
+    fontSize: 16,
     fontWeight: '600',
     color: '#ffffff', 
+    marginRight: 4,
+  },
+  addCategoryButton: {
+    flexDirection: 'row',
+    justifyContent: 'center',
+    backgroundColor: '#d66a07',
+    borderRadius: 60,
+    borderWidth: 1,
+    borderColor: '#fff',
+    padding: 12,
+    width: 250,
+    marginVertical: 10,
+  },
+  addCategoryText: {
+    fontSize: 16,
+    fontWeight: '600',
+    color: '#ffffff',
+    marginRight: 4,
   },
 });
 

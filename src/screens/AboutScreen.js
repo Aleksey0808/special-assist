@@ -87,6 +87,7 @@ const styles = StyleSheet.create({
     flexDirection: 'column',
     alignItems: 'flex-start',
     gap: 40,
+    marginTop: 20,
     marginBottom: 60,
   },
   button: {

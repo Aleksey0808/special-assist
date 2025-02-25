@@ -10,12 +10,14 @@ import { QuizTrackerContext } from '../context/QuizProvider';
 import Header from '../components/Header';
 import LinearGradient from 'react-native-linear-gradient';
 import { FontAwesome } from '@expo/vector-icons';
+import LottieView from 'lottie-react-native';
 
 const HistoryScreen = () => {
   const { quizResults } = useContext(QuizTrackerContext);
+  console.log('quizResults', quizResults)
 
   const renderStars = (percentage) => {
-    const stars = Math.round(percentage / 20); // 5-звёздочная система
+    const stars = Math.round(percentage / 20); 
     return (
       <View style={styles.starsContainer}>
         {[...Array(5)].map((_, index) => (
@@ -37,20 +39,31 @@ const HistoryScreen = () => {
     <SafeAreaView style={{flex: 1}}>
        <Header title={'Quiz History'} />
       <View style={styles.container}>
+        {quizResults.length ? 
         <FlatList
-          data={quizResults}
-          keyExtractor={(item, index) => index.toString()}
-          renderItem={({ item }) => (
-            <View style={styles.card}>
-              <Text style={styles.quizTitle}>{item.quizId.toUpperCase()} Quiz</Text>
-              <Text style={styles.date}>{new Date(item.date).toLocaleString()}</Text>
-              <Text style={styles.resultText}>
-                Correct: {item.correctAnswers}/{item.totalQuestions} ({item.percentage}%)
-              </Text>
-              {renderStars(item.percentage)}
-            </View>
-          )}
-        />
+        data={quizResults}
+        keyExtractor={(item, index) => index.toString()}
+        renderItem={({ item }) => (
+          <View style={styles.card}>
+            <Text style={styles.quizTitle}>{item.title} Quiz</Text>
+            <Text style={styles.date}>{new Date(item.date).toLocaleString()}</Text>
+            <Text style={styles.resultText}>
+              Correct: {item.correctAnswers}/{item.totalQuestions} ({item.percentage}%)
+            </Text>
+            {renderStars(item.percentage)}
+          </View>
+        )}
+      />
+        :
+        <View style={styles.animetedContainer}>
+          <LottieView
+            source={{ uri: 'https://lottie.host/3ad9422f-1c15-4a65-975c-5996eaef1936/HMf74ZRlxP.lottie' }}
+            autoPlay
+            loop
+            style={styles.animation}
+          />
+        </View>
+        }
       </View>
       </SafeAreaView>
     </LinearGradient>
@@ -93,6 +106,15 @@ const styles = StyleSheet.create({
   starsContainer: {
     flexDirection: 'row',
     marginTop: 5,
+  },
+  animetedContainer: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  animation: {
+    width: 200,
+    height: 200,
   },
 });
 

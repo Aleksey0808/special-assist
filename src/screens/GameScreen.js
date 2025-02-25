@@ -14,6 +14,7 @@ import LinearGradient from 'react-native-linear-gradient';
 
 const GameScreen = ({ route, navigation }) => {
   const { quizData } = route.params;
+  console.log('quizData', quizData)
   const {
     saveQuizResult,
     resetCurrentQuizState,
@@ -25,10 +26,10 @@ const GameScreen = ({ route, navigation }) => {
   const [isQuizFinished, setIsQuizFinished] = useState(false);
   const [localQuizState, setLocalQuizState] = useState({ correctAnswers: 0, totalQuestions: quizData.length });
   const [modalVisible, setModalVisible] = useState(false);
+  console.log('route.params.quizId', route.params.title)
 
   const totalQuestions = quizData.length;
   const currentQuestion = quizData[currentQuestionIndex];
-  // Modified progress calculation
   const progress = isQuizFinished 
     ? 100 
     : Math.round((currentQuestionIndex / totalQuestions) * 100);
@@ -53,7 +54,7 @@ const GameScreen = ({ route, navigation }) => {
       setCurrentQuestionIndex((prev) => prev + 1);
       setSelectedOption(null);
     } else {
-      saveQuizResult(route.params.quizId, localQuizState.correctAnswers, totalQuestions);
+      saveQuizResult(route.params.title, route.params.quizId, localQuizState.correctAnswers, totalQuestions);
       setIsQuizFinished(true);
       setModalVisible(true);
     }

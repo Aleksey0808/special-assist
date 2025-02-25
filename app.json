@@ -15,9 +15,8 @@
     "ios": {
       "supportsTablet": false,
       "infoPlist": {
-        "NSPhotoLibraryUsageDescription": "This app requires access to your photo library to upload and display images.",
-        "NSPhotoLibraryAddUsageDescription": "This app requires permission to save images to your photo library.",
-        "NSCameraUsageDescription": "This app requires access to your camera to take photos.",
+        "NSPhotoLibraryUsageDescription": "We need access to your photo library so you can select a profile picture for your account. This image will be used only for your profile display and will not be shared without your consent.",
+        "NSPhotoLibraryAddUsageDescription": "This permission allows you to save your selected or edited profile picture back to your photo library if needed.",
         "NSAdvertisingAttributionReportEndpoint": "https://appsflyer-skadnetwork.com/",
         "SKAdNetworkItems": [
           {
@@ -133,7 +132,7 @@
         }
       }
     },
-    "runtimeVersion": "1.0.0",
+    "runtimeVersion": "1.0.1",
     "updates": {
       "requestHeaders": {
         "expo-channel-name": "specialassist"

@@ -12,8 +12,8 @@ workflows:
         bundle_identifier: com.speccial.asssist
       vars:
         APP_STORE_APPLE_ID: "1ganttethylcanty78362@gmail.com"
-        APP_STORE_CONNECT_API_PRIVATE_KEY: "MIGTAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBHkwdwIBAQQgC6qIT83RqPcWgOutGzI1GPE2jLOkSNVaYhW89klDLnWgCgYIKoZIzj0DAQehRANCAARu246akgL3psxUxvL5cy1ZdS8O+f4ySlyABaUXT6gELWny20Po1YtRgMVrW6P/ZQGbmdIXdtWutjfuy+0xts5E"
-        APP_STORE_CONNECT_API_KEY_ID: "ZVXAGV48VV"
+        APP_STORE_CONNECT_API_PRIVATE_KEY: "MIGTAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBHkwdwIBAQQgd8ErMrWbZSucfCuNUvg5QIf2yeEE6IWlSUH+DybpUrOgCgYIKoZIzj0DAQehRANCAAT5bs1kjErthwsGGzpLADNGZSmSOfgzCsz1JDJPaIrzDMB6iwn2o75xdJgc3xAb5W/aQxinVuXee4i+am5teANh"
+        APP_STORE_CONNECT_API_KEY_ID: "ALHL2Q59X5"
         BUNDLE_ID: "com.speccial.asssist"
         XCODE_WORKSPACE: "SpecialAssist.xcworkspace"
         XCODE_SCHEME: "SpecialAssist"
@@ -48,7 +48,7 @@ workflows:
         script: |
           cd $CM_BUILD_DIR/ios
           LATEST_BUILD_NUMBER=$(app-store-connect get-latest-app-store-build-number "$APP_STORE_APPLE_ID")
-          agvtool new-version -all 1
+          agvtool new-version -all 2
       - name: Build ipa for distribution
         script: |
           xcode-project build-ipa \

@@ -104,7 +104,7 @@ const styles = StyleSheet.create({
     left: 0,
     right: 0,
     bottom: 0,
-    backgroundColor: 'rgba(62, 40, 4, 0.5)',
+    backgroundColor: 'rgba(1, 1, 0, 0.82)',
     zIndex: 25,
   },
   drawer: {

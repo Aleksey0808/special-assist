@@ -50,9 +50,10 @@ const styles = StyleSheet.create({
     marginBottom: 80,
   },
   title: {
-    fontSize: 32,
+    fontSize: 28,
     fontWeight: 'bold',
     color: '#000', 
+    marginHorizontal: 20,
     marginTop: 100,
     marginBottom: 20,
     textAlign: 'center',
