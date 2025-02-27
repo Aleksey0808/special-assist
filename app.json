@@ -132,7 +132,7 @@
         }
       }
     },
-    "runtimeVersion": "1.0.1",
+    "runtimeVersion": "1.0.2",
     "updates": {
       "requestHeaders": {
         "expo-channel-name": "specialassist"
