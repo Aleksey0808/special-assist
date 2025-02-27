@@ -80,7 +80,7 @@ const BurgerMenu = ({ navigation }) => {
               style={styles.menuItem}
             >
               <Rules />
-              <Text style={[styles.menuItemText, { fontFamily: regular }]}>About</Text>
+              <Text style={[styles.menuItemText, { fontFamily: regular }]}>Privacy Policy</Text>
             </TouchableOpacity>
           </View>
         </View>

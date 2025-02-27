@@ -6,6 +6,7 @@ import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { StyleSheet } from 'react-native';
 import { TaskProvider } from "./src/context/TaskProvider";
 import QuizProvider from './src/context/QuizProvider';
+import BudgetProvider from './src/context/BudgetProvider';
 import { FontProvider } from "./src/context/FontProvider";
 import { CategoryProvider } from "./src/context/CategoryProvider";
 import LoadingScreen from './src/screens/LoadingScreen';
@@ -20,10 +21,11 @@ import TaskScreen from './src/screens/TaskScreen';
 import HistoryScreen from './src/screens/HistoryScreen';
 import AboutScreen from './src/screens/AboutScreen';
 import ProfileScreen from './src/screens/ProfileScreen';
+import MoneyScreen from './src/screens/MoneyScreen';
 import CreateCategoryScreen from './src/screens/CreateCategoryScreen';
 import { requestTrackingPermissionsAsync } from "expo-tracking-transparency";
 import { Ionicons } from '@expo/vector-icons';
-import Game from "./assets/icons/Game";
+import FontAwesome6 from '@expo/vector-icons/FontAwesome6';
 
 const Stack = createStackNavigator();
 const Tab = createBottomTabNavigator();
@@ -35,12 +37,10 @@ const TabNavigator = () => {
         tabBarIcon: ({ focused, color, size }) => {
           let iconName;
 
-          if (route.name === 'MainTab') {
+          if (route.name === 'Money') {
+            return <FontAwesome6 name="money-bill-trend-up" size={size} color={color}  />
+          } else if (route.name === 'MainTab') {
             iconName = focused ? 'home' : 'home-outline';
-          } else if (route.name === 'Wishes') {
-            iconName = focused ? 'heart' : 'heart-outline';
-          } else if (route.name === 'Inflation') {
-            iconName = focused ? 'trending-up' : 'trending-up-outline';
           } else if (route.name === 'Task') {
             iconName = focused ? 'book' : 'book-outline';
           }
@@ -54,6 +54,7 @@ const TabNavigator = () => {
         },
       })}
     >
+      <Stack.Screen name="Money" component={MoneyScreen} options={{ headerShown: false }} />
       <Tab.Screen name="MainTab" component={MainScreen} options={{ headerShown: false }} />
       <Tab.Screen name="Task" component={TaskScreen} options={{ headerShown: false }} />
     </Tab.Navigator>
@@ -74,6 +75,7 @@ export default function App() {
   }, []);
 
   return (
+    <BudgetProvider>
     <CategoryProvider>
     <TaskProvider>
       <FontProvider>
@@ -98,6 +100,7 @@ export default function App() {
       </FontProvider>
     </TaskProvider>
     </CategoryProvider>
+    </BudgetProvider>
   );
 }
 
